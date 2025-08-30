@@ -1,0 +1,35 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #021a36;
+    color: white;
+}
+
+canvas {
+    background: white;
+    border: 3px solid navy;
+    border-radius: 10px;
+    margin: 20px auto;
+    display: block;
+}
+
+button {
+    background: yellow;
+    color: navy;
+    font-weight: bold;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: orange;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+}

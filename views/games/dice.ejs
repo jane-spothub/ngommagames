@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dice Roll - NgommaGames</title>
+    <link rel="stylesheet" href="/css/Dice/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/dice.js" defer></script>
+    <script src="/js/sidebar.js" defer></script>
+
+</head>
+<body>
+<%- include("../partials/header") %>
+<div class="container">
+    <main class="main-content">
+    <h1>🎲 Dice Roll Game</h1>
+    <canvas id="diceCanvas" width="400" height="200"></canvas>
+
+    <div class="controls">
+        <button onclick="play('under')">Under (4-12)</button>
+        <button onclick="play('over')">Over (13-24)</button>
+    </div>
+
+    <p id="result"></p>
+    </main>
+</div>
+</body>
+</html>

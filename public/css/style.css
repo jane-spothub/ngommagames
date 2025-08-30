@@ -1,0 +1,220 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #021a36;
+    color: white;
+}
+
+.topbar {
+    background: navy;
+    color: yellow;
+    padding: 1rem;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Sidebar base styles */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Hidden by default */
+    width: 250px;
+    height: 100%;
+    background: #03254c;
+    color: white;
+    transition: left 0.3s ease;
+    padding-top: 60px; /* space for header */
+    box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 15px 20px;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    transition: background 0.2s;
+}
+
+.sidebar a:hover {
+    background: #021a36;
+    border-radius: 6px;
+}
+
+/* When active */
+.sidebar.active {
+    left: 0;
+}
+/* Mobile Nav Bar (hidden by default) */
+.mobile-nav {
+    display: none;
+    gap: 1rem;
+}
+.mobile-nav a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* Responsive rules */
+@media (max-width: 768px) {
+    /* Hide sidebar completely on mobile */
+    .sidebar,
+    .sidebar.active {
+        display: none !important;
+    }
+
+    /* Show mobile nav inside header */
+    .mobile-nav {
+        display: flex;
+        margin-left: auto; /* push to right */
+    }
+
+    .mobile-nav a {
+        padding: 10px;
+    }
+}
+
+
+
+/* Hamburger button */
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.menu-btn:hover{
+    background: greenyellow;
+    border-radius: 10px;
+    color: #000000;
+
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(2, 26, 54, 0);
+    color: white;
+    padding: 2px 2px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1100;
+}
+
+
+.main-content {
+    flex: 1;
+    padding: 1rem;
+    background: #04043d;
+    color: #fff8f8;
+}
+
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.games-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+.games-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.game-card {
+    min-width: 150px; /* keep fixed width so slider works */
+    flex-shrink: 0;
+    text-align: center;
+    flex-direction: column;
+    display: flex;
+}
+
+.poster-game {
+    width: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #03254c;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slide-btn.left {
+    left: -1rem;
+}
+
+.slide-btn.right {
+    right: -1rem;
+}
+
+.game-title {
+    white-space: nowrap;       /* keep text on one line */
+    overflow: hidden;          /* hide overflow */
+    text-overflow: ellipsis;   /* show "..." */
+    display: block;            /* make sure it works properly */
+    max-width: 150px;          /* set a width (important!) */
+}
+
+
+
+
+.chat-box {
+    margin-top: 2rem;
+    background: #f8f8f8;
+    padding: 1rem;
+    color:black;
+    border-radius: 8px;
+}
+
+.games-grid a {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.26);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.games-grid a:hover {
+    transform: scale(1.05);
+    background: rgba(0, 198, 255, 0.14);
+}

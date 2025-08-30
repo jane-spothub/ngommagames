@@ -1,0 +1,40 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #021a36;
+    color: white;
+}
+
+canvas {
+    background: white;
+    border: 3px solid navy;
+    border-radius: 10px;
+    margin: 20px auto;
+    display: block;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.controls img {
+    width: 80px;
+    height: 80px;
+    border: 2px solid yellow;
+    border-radius: 10px;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.controls img:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+}

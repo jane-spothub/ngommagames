@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/chat.js" defer></script>
+    <script src="/js/sidebar.js" defer></script>
+    <script src="/js/games-slider" defer></script>
+
+</head>
+<body>
+<%- include("../partials/header") %>
+<div class="container">
+
+    <main class="main-content">
+
+        <%
+        const categories = {};
+        games.forEach(game => {
+            if (!categories[game.category]) categories[game.category] = [];
+            categories[game.category].push(game);
+        });
+        %>
+
+        <% for (let category in categories) { %>
+            <div class="game-container">
+                <h2><%= category %></h2>
+
+                <div class="slider-wrapper">
+                    <!-- Left Button -->
+                    <button class="slide-btn left" onclick="slideLeft('<%= category %>')">◀</button>
+
+                    <!-- Games Row -->
+                    <div class="games-grid" id="slider-<%= category %>">
+                        <% categories[category].forEach(game => { %>
+                            <a href="/games/<%= game.slug %>" class="game-card">
+                                <img class="poster-game" src="<%= game.image %>" alt="<%= game.slug %>-poster"/>
+                                <div class="game-title"><%= game.title %></div>
+                            </a>
+                        <% }) %>
+                    </div>
+
+                    <!-- Right Button -->
+                    <button class="slide-btn right" onclick="slideRight('<%= category %>')">▶</button>
+                </div>
+            </div>
+        <% } %>
+
+
+    </main>
+</div>
+</body>
+</html>
