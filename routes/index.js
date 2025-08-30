@@ -15,6 +15,4 @@ games.forEach(game => {
         res.render(`games/${game.slug}`, { title: game.title });
     });
 });
-
-
 module.exports = router;
